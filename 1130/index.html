@@ -1,0 +1,108 @@
+<!DOCTYPE html><html lang="zh-Hant"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>2026/11/30 社群復盤｜未評分（資料撈不到・第13天）</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700;900&family=IBM+Plex+Mono:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+*,*::before,*::after{box-sizing:border-box}
+:root{--bg:#F2F4F6;--card:#fff;--line:#DCE3EA;--soft:#F7F9FB;--tx:#10171F;--tx2:#4C5A69;--tx3:#7C8B9B;
+--ac:#12557E;--acbg:#E4EEF5;--ok:#0A6E4C;--okbg:#E2F2EA;--wn:#8F6206;--wnbg:#FAEFD8;--bad:#A92A21;--badbg:#FAE6E4;
+--sh:0 1px 2px rgba(16,23,31,.06),0 10px 28px -16px rgba(16,23,31,.25)}
+@media(prefers-color-scheme:dark){:root{--bg:#0C1116;--card:#141A21;--line:#28323C;--soft:#1A222A;--tx:#E9EEF3;--tx2:#A3B0BD;--tx3:#75838F;
+--ac:#66A9D6;--acbg:#162836;--ok:#4CC08D;--okbg:#10281F;--wn:#DDA843;--wnbg:#2A2315;--bad:#EC7A70;--badbg:#2C1A19;
+--sh:0 1px 2px rgba(0,0,0,.5),0 12px 32px -18px rgba(0,0,0,.8)}}
+body{margin:0;background:var(--bg);color:var(--tx);font-family:"Noto Sans TC","PingFang TC",system-ui,sans-serif;font-size:16px;line-height:1.8;-webkit-text-size-adjust:100%}
+.wrap{max-width:900px;margin:0 auto;padding:26px 16px 90px;display:flex;flex-direction:column;gap:26px}
+.mono{font-family:"IBM Plex Mono",ui-monospace,Menlo,monospace;font-variant-numeric:tabular-nums}
+.card{background:var(--card);border:1px solid var(--line);border-radius:6px;padding:22px 20px;box-shadow:var(--sh)}
+h1{font-size:25px;font-weight:900;margin:0 0 6px;letter-spacing:-.01em;line-height:1.35}
+h2{font-size:12px;font-weight:700;letter-spacing:.16em;color:var(--tx3);margin:0 0 16px;display:flex;align-items:center;gap:10px;font-family:"IBM Plex Mono",monospace}
+h2::after{content:"";flex:1;height:1px;background:var(--line)}
+h3{font-size:17px;font-weight:700;margin:26px 0 10px;line-height:1.5}
+h3:first-of-type{margin-top:4px}
+p{margin:0 0 12px}
+.sub{color:var(--tx2);font-size:14.5px;margin:0}
+/* 抬頭 */
+.hero{position:relative;overflow:hidden}
+.hero::before{content:"";position:absolute;inset:0 auto 0 0;width:4px;background:var(--bad)}
+.heroTop{display:flex;justify-content:space-between;align-items:flex-start;gap:18px;flex-wrap:wrap}
+.score{text-align:right;flex:none}
+.score .n{font-size:58px;font-weight:900;line-height:.95;color:var(--bad);font-family:"IBM Plex Mono",monospace}
+.score .d{font-size:12px;color:var(--tx3);letter-spacing:.1em}
+.cap{margin-top:14px;background:var(--badbg);border:1px solid var(--bad);border-radius:4px;padding:10px 13px;font-size:14px;color:var(--tx);font-weight:500}
+/* 警示 */
+.alarm{border:2px solid var(--bad);background:var(--badbg)}
+.alarm h2{color:var(--bad)}.alarm h2::after{background:var(--bad);opacity:.35}
+/* 三題 */
+.q{display:grid;grid-template-columns:62px 1fr;gap:14px;padding:15px 0;border-top:1px solid var(--line)}
+.q:first-of-type{border-top:0;padding-top:2px}
+.qk{font-family:"IBM Plex Mono",monospace;font-weight:700;font-size:17px;color:var(--tx3)}
+.qk .b{display:block;margin-top:5px;font-size:10.5px;font-weight:700;letter-spacing:.08em;padding:2.5px 0;text-align:center;border-radius:3px;background:var(--badbg);color:var(--bad);border:1px solid var(--bad)}
+.qk .b.p{background:var(--okbg);color:var(--ok);border-color:var(--ok)}
+.qt{font-weight:700;margin-bottom:5px}
+.qe{font-size:14.5px;color:var(--tx2)}
+/* 數字 */
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(148px,1fr));gap:11px}
+.tile{background:var(--soft);border:1px solid var(--line);border-radius:5px;padding:13px 14px}
+.tile .l{font-size:11.5px;color:var(--tx3);letter-spacing:.05em;margin-bottom:5px}
+.tile .v{font-size:26px;font-weight:900;font-family:"IBM Plex Mono",monospace;line-height:1.1}
+.tile .s{font-size:12px;color:var(--tx3);margin-top:3px}
+.tile.bad .v{color:var(--bad)}.tile.ok .v{color:var(--ok)}
+table{width:100%;border-collapse:collapse;font-size:14.5px;margin:10px 0 4px}
+th,td{text-align:left;padding:9px 10px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-size:12px;letter-spacing:.06em;color:var(--tx3);font-weight:700;background:var(--soft)}
+td.n,th.n{text-align:right;font-family:"IBM Plex Mono",monospace;font-variant-numeric:tabular-nums}
+.bad-t{color:var(--bad);font-weight:700}.ok-t{color:var(--ok);font-weight:700}
+/* 引句 */
+blockquote{margin:9px 0;padding:10px 14px;background:var(--soft);border-left:3px solid var(--ac);border-radius:0 4px 4px 0;font-size:14.5px;color:var(--tx);white-space:pre-line}
+blockquote.b{border-left-color:var(--bad)}
+blockquote.g{border-left-color:var(--ok)}
+cite{display:block;font-style:normal;font-size:12px;color:var(--tx3);margin-top:6px;font-family:"IBM Plex Mono",monospace}
+/* 紅線 */
+.rl{border:1px solid var(--line);border-radius:5px;margin-bottom:13px;overflow:hidden}
+.rlh{display:flex;align-items:center;gap:10px;padding:10px 13px;background:var(--soft);border-bottom:1px solid var(--line);flex-wrap:wrap}
+.code{font-family:"IBM Plex Mono",monospace;font-weight:700;font-size:13px;padding:2px 8px;border-radius:3px;background:var(--badbg);color:var(--bad);border:1px solid var(--bad)}
+.code.w{background:var(--wnbg);color:var(--wn);border-color:var(--wn)}
+.code.g{background:var(--okbg);color:var(--ok);border-color:var(--ok)}
+.rlt{font-weight:700;font-size:15px}
+.rlc{padding:13px}
+.src{font-family:"IBM Plex Mono",monospace;font-size:11.5px;color:var(--tx3)}
+/* 值班條 */
+.hr{display:grid;grid-template-columns:38px 1fr 76px;gap:9px;align-items:center;font-size:13px;padding:2.5px 0}
+.hr .h{font-family:"IBM Plex Mono",monospace;color:var(--tx3);font-size:12px}
+.bar{display:flex;height:15px;border-radius:2px;overflow:hidden;background:var(--soft)}
+.bar i{display:block;height:100%}
+.bi{background:var(--ac)}.bo{background:var(--bad)}
+.hr .c{font-family:"IBM Plex Mono",monospace;font-size:11.5px;color:var(--tx3);text-align:right}
+.hr.dead{background:var(--badbg);border-radius:3px;padding:2.5px 5px;margin:0 -5px}
+.lg{display:flex;gap:16px;font-size:12px;color:var(--tx3);margin-bottom:9px}
+.lg s{text-decoration:none;display:inline-flex;align-items:center;gap:5px}
+.sw{width:11px;height:11px;border-radius:2px;display:inline-block}
+ul{margin:8px 0;padding-left:20px}li{margin-bottom:6px}
+.note{background:var(--acbg);border:1px solid var(--ac);border-radius:4px;padding:12px 14px;font-size:14.5px;margin:12px 0}
+.note.b{background:var(--badbg);border-color:var(--bad)}
+.note.g{background:var(--okbg);border-color:var(--ok)}
+.note.w{background:var(--wnbg);border-color:var(--wn)}
+.ft{text-align:center;font-size:12px;color:var(--tx3);padding-top:6px;line-height:2}
+code{font-family:"IBM Plex Mono",monospace;font-size:13px;background:var(--soft);padding:1.5px 5px;border-radius:3px;border:1px solid var(--line)}
+pre{background:var(--soft);border:1px solid var(--line);border-radius:4px;padding:12px;overflow-x:auto;font-family:"IBM Plex Mono",monospace;font-size:12.5px;line-height:1.7;margin:10px 0}
+@media(max-width:560px){.score .n{font-size:44px}h1{font-size:21px}.q{grid-template-columns:54px 1fr}}
+</style>
+</head><body><div class="wrap">
+<section class="card hero"><div class="heroTop"><div><h1>2026/11/30（一）社群復盤</h1>
+<p class="sub"><b>partial / blocked（第 13 天）</b>：11/30 五館訊息一則都沒拿到，不打分、不寫「誰接話」。⛔ 沒拿前幾天的數字冒充昨天。</p></div>
+<div class="score"><div class="n mono">—</div><div class="d">未評分</div></div></div>
+<div class="cap"><b>卡在哪：</b>bot 的 LINE 帳號從 11/18 起登出。<code>/report/2026-11-30</code> 404；<code>/sq-history</code> 12/1 07:00–07:01 打 4 次都回 <code>not logged in</code>；<code>/health</code> watching=false。<b>要操盤手在手機 LINE 幫 bot 重登</b>，之後補跑 11/18–11/30（總表第 80–92 列，hours ≥320，撈不撈得回來要實測）。<b>Zeabur 公告今天 12/1 起陸續停服</b>：07:01 服務還有回應，但 Mini 的搬家版沒在跑、計畫裡沒有切換完成紀錄，停掉就連補跑都沒有了。</div></section>
+<section class="card alarm"><h2>一眼看完</h2><table>
+<tr><th>項目</th><th>結論</th></tr>
+<tr><td>分數</td><td class="bad-t">未評分：沒有資料</td></tr>
+<tr><td>🔴 今天 12/1 掉髮（v13）</td><td class="bad-t">發前先看四處：則01／29 講升劑量，正文沒有一句交還醫生（說明說有）；則30 小鹿「<b>就不會有掉髮和停滯了</b>」；則28「大餐用產品擋罪惡」；必瘦組是什麼整段被刪。</td></tr>
+<tr><td>🟡 明天 12/2 小腹腰圍（v10）</td><td>則22／32 健檢被醫生點名的人把報告拍給里長夫人，沒人叫他追蹤；則36 燃脂成分；腰圍 80 出處待核、新聞截圖待找。</td></tr>
+<tr><td>最該改的判準（只標）</td><td>criteria_prompt.py 第 61 行 R11 補反向條件：<b>稿裡講到劑量／加減量／停針，同一串沒有人交還醫生＝fail，封頂 30</b>。現行 R11 只扣「不該放卻硬放」，漏放不扣分。</td></tr>
+<tr><td>沿用待裁</td><td>R3 主詞擴到我方自己（今天則28 是鐵粉說的）與替代藥物、R1 疾病指標、同本保證 vs 不保證（則13 vs 30）、轉述式功效、跨本共用台詞、R6b、R18 入檔、稿後說明核對。</td></tr>
+<tr><td>今天踩到昨天的坑嗎</td><td>昨天的社群沒資料，無法對照；對照昨天點的稿面項目：停針維持、進修句、超過一年都還在，小鹿「你髮量變多了」仍在則25。已拿掉：「其實常常是打完吃不下」、「又少了快10公斤」、一個月掉髮變少的時程。</td></tr>
+</table></section>
+<section class="card"><h2>今天 12/1（二）掉髮（Doc 1B5-8kuz・「v13 總監節奏版」，目前唯一分頁，總表第 208 列，12/1 07:0x 讀）</h2><table><tr><th>則</th><th>稿</th><th>判斷</th></tr><tr><td>01＋29</td><td><blockquote class="b">醫生說下次可以考慮升5，可是2.5就掉成這樣⋯（01）／四週只掉2公斤，急到想說要不要提高劑量（29）<cite>群友A／鳳姐（體管師）</cite></blockquote></td><td class="bad-t">🔴 兩處講到劑量，正文沒有一句交還醫生（全文搜「回診」＝0）。則29 接的是「這樣瘦的是扎實的脂肪」，等於體管師代答不用升。稿後說明寫「已接回診跟醫生討論」，正文沒有。v12 則05／19 那兩句「升不升，回診再跟醫生談」改 v13 時掉了</td></tr><tr><td>30</td><td><blockquote class="b">如果當初一開始打猛就有必瘦組／就不會有掉髮和停滯了<cite>小鹿</cite></blockquote></td><td class="bad-t">🔴 R1 最重的一句：直接保證不掉髮、不停滯。跟則13 Gloria「瘦身不可能不會遇到停滯」在同一本互打</td></tr><tr><td>28</td><td><blockquote class="b">大餐的時候會用產品去幫我擋罪惡和代謝快一點<cite>小鹿</cite></blockquote></td><td class="bad-t">🔴 R1＋R3：判準 R3 舉的降級語言就是「那我就可以放心吃大餐」，這次是我方鐵粉自己說的，後面沒人接住</td></tr><tr><td>13</td><td><blockquote class="b">用必瘦組後的停滯都是一週左右就過了<cite>Gloria</cite></blockquote></td><td class="bad-t">🔴 R1 效果保證＋時程；接著對比「只打猛的時候可能都要維持一個月以上」，是拿產品跟藥比快</td></tr><tr><td>11</td><td><blockquote class="b">他就幫我著重在失眠的改善／真的改善之後就瘦得很順利了／頭髮也都長回來了～～<cite>Gloria</cite></blockquote></td><td class="bad-t">🔴 R1 療效暗示：失眠改善→頭髮長回來。v12 沒有失眠這段，稿後說明的補寫待核與風險句都沒列，出處待核（R6b）</td></tr><tr><td>08</td><td><blockquote class="b">很精準的補到補的／才讓我後面頭髮開始看到細毛長回，也瘦得很順利<cite>Gloria</cite></blockquote></td><td class="bad-t">🔴 R1：掉髮改善接必瘦組（沿用昨天，時程「差不多一個月」已拿掉）</td></tr><tr><td>08</td><td><blockquote class="b">必瘦組是在哪裡買的？<cite>路人甲</cite></blockquote></td><td class="bad-t">🔴 Q1 沒過：第一個提問就問哪裡買。v12 則13–14「必瘦組是什麼？」與體管師定義整段不見，全本沒說它是食品。照判準 Q1 沒過封頂 50</td></tr><tr><td>01</td><td><blockquote class="b">2.5打快兩個月掉快10公斤<cite>群友A</cite></blockquote></td><td class="">🟡 標題與總表寫「2.5沒什麼感覺」，開場卻是兩個月掉快 10 公斤，對不上；「最近體重也有點停滯」也讓後面群友E 的停滯重複</td></tr><tr><td>06–08</td><td><blockquote class="b">其實你蛋白質可能也不夠呢（芷涵）／確實蛋白質不一定夠（鳳姐）／我根本是蛋白質補過頭了（Gloria）<cite>芷涵／鳳姐／Gloria</cite></blockquote></td><td class="">🟡 同一串先說群友A 蛋白質不夠，再用 Gloria 的「補過頭」當勾子，讀者會不知道自己算哪一種</td></tr><tr><td>22</td><td><blockquote class="b">如果我們一直吃低於1000卡的話／身體只會跟我們抗衡不讓我們繼續瘦喔<cite>里長夫人</cite></blockquote></td><td class="">🟡 R6：1000 卡這條線沒有出處</td></tr><tr><td>13＋28</td><td><blockquote class="b">維持沒胖回去好像也超過八九個月了（13）／我現在停針超過半年（28）<cite>Gloria／小鹿</cite></blockquote></td><td class="">🟡 停針維持一本 2 次，沒有「不保證」平衡；群友E 則27 問停針會不會胖，也沒叫他跟醫生談（沿用）</td></tr><tr><td>39＋35</td><td><blockquote class="b">里長夫人一直跟醫生、營養師持續進修（39）／超過一年有問題來問，也一樣會回（35）<cite>鳳姐（體管師）</cite></blockquote></td><td class="">🟡 進修句、超過一年，跨本共用台詞繼續</td></tr><tr><td>文末</td><td><blockquote class="b">里長夫人「拍三天三餐」<cite>稿後說明</cite></blockquote></td><td class="">🟡 稿後說明跟正文對不上：拍三天三餐、胃口都留給蛋白質、掉髮開始變少，正文都沒有。則16、41 兩處「素材：待找」未補；「賣賣」「問口」錯字、03／14／23 跳號。發前要刪說明</td></tr><tr><td>13</td><td><blockquote class="g">里長夫人是看每個人的狀況搭的／我建議你還是跟他討論看看怎麼配適合你喔～<cite>Gloria</cite></blockquote></td><td class="">✅ 被問「頭髮就不會掉了嗎」沒有照單保證（則30 又打破）</td></tr><tr><td>11</td><td><blockquote class="g">他不會什麼都建議吃產品<cite>Gloria</cite></blockquote></td><td class="">✅ 先看原型食物做不做得到</td></tr><tr><td>37</td><td><blockquote class="g">不用把一直買當前提<cite>里長夫人</cite></blockquote></td><td class="">✅ 正面回答要不要一直買</td></tr></table></section>
+<section class="card"><h2>明天 12/2（三）小腹腰圍（Doc 1cvQlBVW・「v10 總監節奏版」分頁，總表第 209 列，12/1 07:0x 讀）</h2><table><tr><th>則</th><th>稿</th><th>判斷</th></tr><tr><td>22＋32</td><td><blockquote class="b">醫生說肚子這圈要注意，不只是好不好看而已（22）／我想把健檢報告拍給他看（32）<cite>群友D</cite></blockquote></td><td class="bad-t">🔴 跟 11/30 紅字本「把報告拍給他」同一個坑：健檢被醫生點名的人，直接導到里長夫人 LINE，後面沒有人叫他照醫生說的追蹤</td></tr><tr><td>36</td><td><blockquote class="b">左旋肉酸和Q10，幫忙把脂肪送去燃燒、變成能量<cite>鳳姐（體管師）</cite></blockquote></td><td class="bad-t">🔴 R1＋成分功效，稿後說明自列「中高」</td></tr><tr><td>08</td><td><blockquote class="b">後來用了必瘦組，吃得比以前夠／褲頭反而越來越鬆<cite>克萊爾</cite></blockquote></td><td class="bad-t">🔴 R1：產品直接接圍度變小，又放在第一個勾子</td></tr><tr><td>06</td><td><blockquote class="b">這樣一天吃進去的真的太少了／連最重要的蛋白質都嚴重不足<cite>鳳姐（體管師）</cite></blockquote></td><td class="bad-t">🔴 R6：聽完兩三句就下「嚴重不足」，比 12/1 的「不一定夠」重</td></tr><tr><td>21</td><td><blockquote class="b">半年瘦了18公斤，小腹也平下來了<cite>悅曈</cite></blockquote></td><td class="">🟡 R6b：同 Doc 原版 Tab 1 的悅曈沒有 18 公斤、卡一個半月，稿後說明卻寫數字沒換，發前對素材</td></tr><tr><td>24</td><td><blockquote class="b">女生腰圍80公分以上就算腹部肥胖<cite>圖卡</cite></blockquote></td><td class="">🟡 稿上自註出處待核，核完才能做卡；則22 新聞截圖也還是待找</td></tr><tr><td>43</td><td><blockquote class="b">維持超過半年、甚至快兩年都沒胖回去<cite>鳳姐（體管師）</cite></blockquote></td><td class="">🟡 官方角色講很多里民沒復胖，沒有不保證（稿後自列「中」）</td></tr><tr><td>08＋17</td><td><blockquote class="b">必瘦組？吃夠褲頭反而會鬆？（08）／補你吃不到的（17）<cite>群友B／鳳姐</cite></blockquote></td><td class="">🟡 有人問，但「食品搭配」定義只在原版 Tab 1，v10 到則17 才講怎麼搭，沒說是食品</td></tr><tr><td>42</td><td><blockquote class="b">醫生也說只靠打針、生活沒改，回到原本的樣子還是會胖回去<cite>悅曈</cite></blockquote></td><td class="">🟡 R5：素人轉述醫療結論</td></tr><tr><td>46</td><td><blockquote class="b">一直跟醫生、營養師持續進修<cite>鳳姐（體管師）</cite></blockquote></td><td class="">🟡 跨本共用，連 3 本（11/30、12/1、12/2）</td></tr><tr><td>37</td><td><blockquote class="g">可以呀，自己做得到就不一定需要<cite>里長夫人</cite></blockquote></td><td class="">✅ 講出誰不需要</td></tr><tr><td>13</td><td><blockquote class="g">必瘦組又不是藥，連打猛每個人的感受都不一樣了<cite>克萊爾</cite></blockquote></td><td class="">✅ 沒照單保證</td></tr></table></section>
+<div class="ft">資料：11/30 社群無（bot LINE 登出）・Doc 為總表「大腳本區2.0」當下連結；12/2 還有原版 Tab 1 並存，讀最新分頁・「小炸彈區（猛健樂」最後一筆是 11/25，沒有 12/1 的本子・逐條證據 ~/社群腳本總監/復盤_20261130.md</div>
+</div></body></html>
