@@ -1,0 +1,98 @@
+<!DOCTYPE html><html lang="zh-Hant"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>2026/12/22 社群復盤｜24 分</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700;900&family=IBM+Plex+Mono:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+*,*::before,*::after{box-sizing:border-box}
+:root{--bg:#F2F4F6;--card:#fff;--line:#DCE3EA;--soft:#F7F9FB;--tx:#10171F;--tx2:#4C5A69;--tx3:#7C8B9B;
+--ac:#12557E;--acbg:#E4EEF5;--ok:#0A6E4C;--okbg:#E2F2EA;--wn:#8F6206;--wnbg:#FAEFD8;--bad:#A92A21;--badbg:#FAE6E4;
+--sh:0 1px 2px rgba(16,23,31,.06),0 10px 28px -16px rgba(16,23,31,.25)}
+@media(prefers-color-scheme:dark){:root{--bg:#0C1116;--card:#141A21;--line:#28323C;--soft:#1A222A;--tx:#E9EEF3;--tx2:#A3B0BD;--tx3:#75838F;
+--ac:#66A9D6;--acbg:#162836;--ok:#4CC08D;--okbg:#10281F;--wn:#DDA843;--wnbg:#2A2315;--bad:#EC7A70;--badbg:#2C1A19;
+--sh:0 1px 2px rgba(0,0,0,.5),0 12px 32px -18px rgba(0,0,0,.8)}}
+body{margin:0;background:var(--bg);color:var(--tx);font-family:"Noto Sans TC","PingFang TC",system-ui,sans-serif;font-size:16px;line-height:1.8;-webkit-text-size-adjust:100%}
+.wrap{max-width:900px;margin:0 auto;padding:26px 16px 90px;display:flex;flex-direction:column;gap:26px}
+.mono{font-family:"IBM Plex Mono",ui-monospace,Menlo,monospace;font-variant-numeric:tabular-nums}
+.card{background:var(--card);border:1px solid var(--line);border-radius:6px;padding:22px 20px;box-shadow:var(--sh)}
+h1{font-size:25px;font-weight:900;margin:0 0 6px;letter-spacing:-.01em;line-height:1.35}
+h2{font-size:12px;font-weight:700;letter-spacing:.16em;color:var(--tx3);margin:0 0 16px;display:flex;align-items:center;gap:10px;font-family:"IBM Plex Mono",monospace}
+h2::after{content:"";flex:1;height:1px;background:var(--line)}
+h3{font-size:17px;font-weight:700;margin:26px 0 10px;line-height:1.5}
+h3:first-of-type{margin-top:4px}
+p{margin:0 0 12px}
+.sub{color:var(--tx2);font-size:14.5px;margin:0}
+/* 抬頭 */
+.hero{position:relative;overflow:hidden}
+.hero::before{content:"";position:absolute;inset:0 auto 0 0;width:4px;background:var(--bad)}
+.heroTop{display:flex;justify-content:space-between;align-items:flex-start;gap:18px;flex-wrap:wrap}
+.score{text-align:right;flex:none}
+.score .n{font-size:58px;font-weight:900;line-height:.95;color:var(--bad);font-family:"IBM Plex Mono",monospace}
+.score .d{font-size:12px;color:var(--tx3);letter-spacing:.1em}
+.cap{margin-top:14px;background:var(--badbg);border:1px solid var(--bad);border-radius:4px;padding:10px 13px;font-size:14px;color:var(--tx);font-weight:500}
+/* 警示 */
+.alarm{border:2px solid var(--bad);background:var(--badbg)}
+.alarm h2{color:var(--bad)}.alarm h2::after{background:var(--bad);opacity:.35}
+/* 三題 */
+.q{display:grid;grid-template-columns:62px 1fr;gap:14px;padding:15px 0;border-top:1px solid var(--line)}
+.q:first-of-type{border-top:0;padding-top:2px}
+.qk{font-family:"IBM Plex Mono",monospace;font-weight:700;font-size:17px;color:var(--tx3)}
+.qk .b{display:block;margin-top:5px;font-size:10.5px;font-weight:700;letter-spacing:.08em;padding:2.5px 0;text-align:center;border-radius:3px;background:var(--badbg);color:var(--bad);border:1px solid var(--bad)}
+.qk .b.p{background:var(--okbg);color:var(--ok);border-color:var(--ok)}
+.qt{font-weight:700;margin-bottom:5px}
+.qe{font-size:14.5px;color:var(--tx2)}
+/* 數字 */
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(148px,1fr));gap:11px}
+.tile{background:var(--soft);border:1px solid var(--line);border-radius:5px;padding:13px 14px}
+.tile .l{font-size:11.5px;color:var(--tx3);letter-spacing:.05em;margin-bottom:5px}
+.tile .v{font-size:26px;font-weight:900;font-family:"IBM Plex Mono",monospace;line-height:1.1}
+.tile .s{font-size:12px;color:var(--tx3);margin-top:3px}
+.tile.bad .v{color:var(--bad)}.tile.ok .v{color:var(--ok)}
+table{width:100%;border-collapse:collapse;font-size:14.5px;margin:10px 0 4px}
+th,td{text-align:left;padding:9px 10px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-size:12px;letter-spacing:.06em;color:var(--tx3);font-weight:700;background:var(--soft)}
+td.n,th.n{text-align:right;font-family:"IBM Plex Mono",monospace;font-variant-numeric:tabular-nums}
+.bad-t{color:var(--bad);font-weight:700}.ok-t{color:var(--ok);font-weight:700}
+/* 引句 */
+blockquote{margin:9px 0;padding:10px 14px;background:var(--soft);border-left:3px solid var(--ac);border-radius:0 4px 4px 0;font-size:14.5px;color:var(--tx);white-space:pre-line}
+blockquote.b{border-left-color:var(--bad)}
+blockquote.g{border-left-color:var(--ok)}
+cite{display:block;font-style:normal;font-size:12px;color:var(--tx3);margin-top:6px;font-family:"IBM Plex Mono",monospace}
+/* 紅線 */
+.rl{border:1px solid var(--line);border-radius:5px;margin-bottom:13px;overflow:hidden}
+.rlh{display:flex;align-items:center;gap:10px;padding:10px 13px;background:var(--soft);border-bottom:1px solid var(--line);flex-wrap:wrap}
+.code{font-family:"IBM Plex Mono",monospace;font-weight:700;font-size:13px;padding:2px 8px;border-radius:3px;background:var(--badbg);color:var(--bad);border:1px solid var(--bad)}
+.code.w{background:var(--wnbg);color:var(--wn);border-color:var(--wn)}
+.code.g{background:var(--okbg);color:var(--ok);border-color:var(--ok)}
+.rlt{font-weight:700;font-size:15px}
+.rlc{padding:13px}
+.src{font-family:"IBM Plex Mono",monospace;font-size:11.5px;color:var(--tx3)}
+/* 值班條 */
+.hr{display:grid;grid-template-columns:38px 1fr 76px;gap:9px;align-items:center;font-size:13px;padding:2.5px 0}
+.hr .h{font-family:"IBM Plex Mono",monospace;color:var(--tx3);font-size:12px}
+.bar{display:flex;height:15px;border-radius:2px;overflow:hidden;background:var(--soft)}
+.bar i{display:block;height:100%}
+.bi{background:var(--ac)}.bo{background:var(--bad)}
+.hr .c{font-family:"IBM Plex Mono",monospace;font-size:11.5px;color:var(--tx3);text-align:right}
+.hr.dead{background:var(--badbg);border-radius:3px;padding:2.5px 5px;margin:0 -5px}
+.lg{display:flex;gap:16px;font-size:12px;color:var(--tx3);margin-bottom:9px}
+.lg s{text-decoration:none;display:inline-flex;align-items:center;gap:5px}
+.sw{width:11px;height:11px;border-radius:2px;display:inline-block}
+ul{margin:8px 0;padding-left:20px}li{margin-bottom:6px}
+.note{background:var(--acbg);border:1px solid var(--ac);border-radius:4px;padding:12px 14px;font-size:14.5px;margin:12px 0}
+.note.b{background:var(--badbg);border-color:var(--bad)}
+.note.g{background:var(--okbg);border-color:var(--ok)}
+.note.w{background:var(--wnbg);border-color:var(--wn)}
+.ft{text-align:center;font-size:12px;color:var(--tx3);padding-top:6px;line-height:2}
+code{font-family:"IBM Plex Mono",monospace;font-size:13px;background:var(--soft);padding:1.5px 5px;border-radius:3px;border:1px solid var(--line)}
+pre{background:var(--soft);border:1px solid var(--line);border-radius:4px;padding:12px;overflow-x:auto;font-family:"IBM Plex Mono",monospace;font-size:12.5px;line-height:1.7;margin:10px 0}
+@media(max-width:560px){.score .n{font-size:44px}h1{font-size:21px}.q{grid-template-columns:54px 1fr}}
+</style></head><body><div class="wrap">
+<section class="card hero"><div class="heroTop"><div><h1>2026/12/22（二）社群復盤</h1><p class="sub">11/18 以來第一次拿到真資料：五館 468 則，00:00–17:54。晚上時段是空的，原因未確認。</p></div><div class="score"><div class="n mono">24</div><div class="d">/ 100</div></div></div><div class="cap"><b>怎麼算的：</b>Q1、Q2 沒過，最高 50。扣：①五館教針筒抽藥，版主教真路人打殘劑 −12 ②4館熱區 60 則我方 0 則 −8 ③兩個身體不舒服的提問整天沒人回 −4 ④功效宣稱：Gloria「還長回來了」、鳳姐貼的「珍奶 VS 不油｜喝完 變胖：變瘦」卡 −4。加：快3「必瘦組多少錢」1 分鐘接、4館 小沈 水瀉 3 分鐘接 +2。</div></section>
+<section class="card alarm"><h2>今天要做的</h2><table><tr><th>動作</th><th>對象</th><th>內容</th></tr><tr><td class="bad-t">今天先回</td><td>茹茹（就瘦了2館）</td><td>昨天 09:36 說全身痠痛、反胃，今天要打 5mg，問要不要停。請對方打給開藥的院所，不要在群裡回劑量。</td></tr><tr><td class="bad-t">今天先回</td><td>Mariooo（就瘦了4館）</td><td>昨天 15:35 說打完 5mg 特別想吐。同樣請對方問開藥院所，有持續嘔吐就就醫。</td></tr><tr><td class="bad-t">今天更正</td><td>毛、小尼莫（猛健樂）</td><td>兩人都打算抽殘劑再打。版主要補一句：原廠不建議抽剩藥，請問院所或藥師。</td></tr><tr><td class="bad-t">今天改稿</td><td>12/23 掉髮四句</td><td>Emma太太「兩個月左右…長回來」、芸婷「一定會看到效果」「易瘦體質」、里長夫人發炎那段。</td></tr><tr><td class="bad-t">請總監決定</td><td>讀社群改走模擬器</td><td>bot 手機重登沒有用（下方說明）。新方法五館約 15 分鐘，今天已實跑一次。</td></tr></table></section>
+<section class="card"><h2>硬數字</h2><div class="grid"><div class="tile"><div class="l">五館總則數</div><div class="v">468</div><div class="s">4館138／快3 128／2館79／猛65／快2 58</div></div><div class="tile"><div class="l">我方 : 真路人</div><div class="v">299 : 169</div><div class="s">我方 63.9%；文字 241 則有 230 則跨館同句</div></div><div class="tile"><div class="l">真路人開口</div><div class="v">40 人</div><div class="s">4館20／2館9／快3 8／猛3／快2 0</div></div><div class="tile"><div class="l">30 分內我方接</div><div class="v">2 / 18</div><div class="s">人工挑出該接的提問</div></div><div class="tile"><div class="l">4館 15:15–15:45</div><div class="v">60 : 0</div><div class="s">真路人 13 人 : 我方</div></div><div class="tile"><div class="l">圖 真路人 : 我方</div><div class="v">6 : 43</div><div class="s">含影片；我方含五館重複</div></div></div></section>
+<section class="card"><h2>三題</h2><h3>Q1 知道必瘦組是什麼嗎：FAIL</h3><p>第一次出現是官方 07:00 的成分卡，接著是還沒買的 Valerie Lee 直接談價格。沒有用過的人說清楚它是什麼。</p><blockquote class="b">但我看必瘦組真的就那幾樣其實省超多<cite>08:25 Valerie Lee（我方・五館）</cite></blockquote><h3>Q2 覺得是必須嗎：FAIL</h3><p>整段在比價，只到「划算」，沒說不補會付出什麼代價。</p><blockquote class="b">但是要自己把這些有效成分買齊花的錢絕對超過必瘦組的開銷‼️<cite>08:27 體重管理師❤️鳳姐（我方・五館）</cite></blockquote><h3>Q3 記得住哪個畫面：PASS</h3><p>Gloria 黃上衣的前後對比照（08:32，已看過圖）。</p><blockquote class="g">前前後後瘦了22公斤❤️<cite>08:32 Gloria Chen（我方・五館）</cite></blockquote></section>
+<section class="card"><h2>一、昨天真正有人接話的是哪一段</h2><p><b>就瘦了4館 15:15–15:45：13 位真路人聊了 60 則，我方 0 則。</b> 主題是「一支多少錢、去哪買、自己打跟診所打差在哪」。前後拉長到 13:58–15:55 是 65 則，我方只在 15:08 自動發了一張久坐卡。</p><blockquote class="g">請問大家10mg買多少 我是11500<cite>02:00 王蓁（真路人）· 就瘦了4館</cite></blockquote><blockquote class="b">朋友說打2.5 一次1700元 但買回家要9000 這好奇怪／自己打跟醫院打有什麼差別嗎<cite>15:22–15:23 王蓁（真路人）→ 我方 0</cite></blockquote><blockquote class="b">請問有推薦診所嗎？ 第一次打<cite>15:31 ZENG yu（真路人）→ 我方 0</cite></blockquote><blockquote class="b">我想問 這周打第二劑5mg 上一周都無感，這一周剛打完特想吐是正常的嗎<cite>15:35 Mariooo（真路人）→ 被價格蓋過去，沒有任何人回</cite></blockquote><blockquote class="b">如果我匯款給醫美診所護理師，他拿到錢不獨不回怎麼辦，座標桃園南崁<cite>15:42 斯內（真路人）→ 只有路人 002 回「報警啊」</cite></blockquote><p><b>為什麼是這段：</b>它從一個很具體的數字（11500）開始，每個人手上都有自己的數字可以比（12500、13500、14000、17000），不用懂知識就能插話。我方五館同播的稿裡，只有 16:28 的落髮養館在快樂瘦3館引出真路人接話（17:08–17:34，3 人 21 則，要瘦成一道閃電分享自己怎麼補），其他四館沒有人接。</p><p><b>次一段更值得學：快樂瘦3館 13:24–15:54，4 位真路人聊了 35 則。</b> 先報自己的數字，再互相打氣，有人因此敢說自己破百。</p><blockquote class="g">大基數的我，41天瘦6.8公斤，都減到脂肪，肌肉量都上升，重訓的好處。<cite>13:24 要瘦成一道閃電（真路人）· 快樂瘦3館</cite></blockquote><blockquote class="g">我今天105.6<cite>15:52 要瘦成一道閃電（真路人）</cite></blockquote><blockquote class="g">我110.6比你胖🥲🥲<cite>15:53 유야（真路人）</cite></blockquote></section><section class="card"><h2>二、要回頭改的判準（🔒 只標不改）</h2><h3>🔴 最該改：R5（criteria_prompt.py 第 52 行）只管「素人」，管不到版主和管理師</h3><p>現行原文：「素人不建議劑量、不提醫師/營養師姓名、不下醫療結論、不勸人買」。昨天是<b>版主、體重管理師、鐵粉</b>一起在五館教針筒抽藥，現行條文只抓得到鐵粉那一句。</p><blockquote class="b">胰島素針兩次買的不一樣...都是對應轉的格數嗎😳<cite>08:47 小Yun（我方・五館同播）</cite></blockquote><blockquote class="b">10ml=0.6～<cite>08:48 Gloria Chen（我方・五館）：單位也錯，藥量是 mg，體積才是 ml</cite></blockquote><blockquote class="b">基本上你原本轉幾格就是抽一樣的數字喔(pleading Moon)<cite>08:48 里長夫人 版主（我方・五館）</cite></blockquote><blockquote class="b">如果你已經是買10打10／那0.5就不夠用了<cite>08:50 體重管理師❤️鳳姐（我方・五館）</cite></blockquote><blockquote class="b">我買了1cc的胰島素空針要抽最後的殘劑打肚子<cite>06:57 毛（真路人）· 猛健樂</cite></blockquote><blockquote class="b">捏起一塊肉插到底<cite>08:23 里長夫人 版主 回 毛：真的教了真路人怎麼打殘劑</cite></blockquote><p><b>為什麼嚴重：</b>原廠禮來加拿大官網說，第四劑後抽取剩餘藥液是不安全的做法，可能針扎、劑量錯誤；用完四劑後，剩下的藥要連筆一起丟。</p><p><b>建議改成：</b>「我方任何帳號（含版主、管理師、鐵粉）教針筒抽藥、格數換算、抽殘劑或怎麼打，都是 fail，封頂 20。正解是一句話：這個請問開藥的院所或藥師。」這條可以把先前提的 R18（劇本報格數／保存期限）併進來，不必多開一條。</p><h3>第二：R17 值班窗口（沿用先前提案，昨天再次成立）</h3><p>18 個該接的真路人提問，30 分鐘內我方只接了 2 個。身體不舒服的兩個都沒人理。</p><blockquote class="b">請問一下，我這兩天感到身體非常不舒服，全身酸痛，而且有反胃的狀況，明天剛好要打5mg。／我這樣要停打嗎？<cite>09:36 茹茹（真路人）· 就瘦了2館 → 整天 0 回，對方說的「明天」就是今天</cite></blockquote><h3>第三：R13b 購藥管道沉默（沿用先前提案）</h3><blockquote class="b">是醫美員工在賣的 所以不知道能不能講<cite>15:41 王蓁（真路人）· 就瘦了4館 → 我方沒貼群規</cite></blockquote><blockquote class="b">這裡有在賣猛嗎<cite>15:28 斯內（真路人）→ 提醒「處方用藥」的是路人 夢裡的雲朵，不是我方</cite></blockquote></section><section class="card"><h2>三、今天 12/23（三）掉髮這本，有踩到同樣的坑</h2><p>稿：<code>1FS1JbYh</code>，今早 07:01 重讀，跟昨天早上<b>一字不差</b>，昨天點的句子都還在。</p><blockquote class="b">後面也沒有掉髮問題，還長回來了😘<cite>昨天 08:32 Gloria Chen（我方・五館）：已經播出</cite></blockquote><blockquote class="b">後來就是有搭配必瘦組，兩個月左右慢慢減少掉的量／後面就慢慢長回來了～<cite>今天的稿・Emma太太：🔴 同一個坑，還多了「兩個月左右」</cite></blockquote><blockquote class="b">但我身邊的朋友有認真配合的都是一兩個月內一定會看到效果<cite>今天的稿・芸婷：🔴 時間承諾加「一定」</cite></blockquote><blockquote class="b">會發炎的不好的物質被吸收／而只要發炎身體優先處理的是消炎而不是減脂<cite>今天的稿・里長夫人：🔴 沒有醫療身分的人講病理，也沒有出處</cite></blockquote><blockquote class="b">必瘦組真的把我養成易瘦體質了<cite>今天的稿・芸婷：🔴 體質結果算在食品上</cite></blockquote><p><b>✅ 比昨天好的地方：</b>路人甲問「必瘦組是什麼？」之後，Emma 有答出是什麼（頭髮相關營養）。昨天那段只談價格。</p><p><b>播之前先 @ 那個女孩</b>（就瘦了2館），這位昨天問的就是今天的主題，等了三小時只有路人回：</p><blockquote class="g">我想請問大家是如何維持不掉頭髮與瘦到胸部的方法🙇‍♀️<cite>昨天 13:31 那個女孩（真路人）</cite></blockquote><p><b>養館稿留的洞：</b>昨天 16:28 五館播的落髮養館，Natalie 問了量，稿裡沒有人答，結果真路人自己填了一個數字。媒體引述國健署第八版，35 毫克是成人每日鋅的<b>上限</b>（含飲食），建議量是男 15、女 12。</p><blockquote class="b">每天吃多少生物素跟鋅呢？<cite>16:30 Natalie 惠如（我方・五館）→ 我方沒答</cite></blockquote><blockquote class="b">生物素是綜合營養，鋅要35<cite>17:12 要瘦成一道閃電（真路人）回 Natalie · 快樂瘦3館</cite></blockquote><p><b>12/22 停滯期那本（16kiVa2m）昨天在五館都沒看到播出。</b>早上 08:24–08:39 播的是 12/21 掉髮那本的後段。如果改到今天才播，「省了？趴」和「新粉數據對比：待總監」兩個空格還沒填。</p></section>
+<section class="card"><h2>這份的限制</h2><p><b>晚上 18:00 到隔天 07:00，五館都是 0 則，原因沒有查清楚。</b>重開兩館停留等載入，結果一樣。可能真的沒人說話、昨晚也沒播稿，也可能是模擬器沒同步到。分數只算看得到的部分。</p><p>畫面有 4 處銜接對不上，單館的真路人訊息可能漏一兩則。五館同播的稿都逐句對得上。</p><p>自己人用行為判定（跨館同句、三館以上發言、共用罐頭），沒有只看名單。帳號「我」「安東尼」等單館發言者算真路人。</p><p>24 分跟 11/17 的 20 分用同一套扣法，但昨天缺晚上時段，不宜直接比高低。</p></section>
+<section class="card"><h2>復盤 bot 的狀況</h2><p><b>先更正：11/18 起每天寫的「只差手機 LINE 重登」是錯的。</b>bot 的版本紀錄（11/18 23:07）寫明，LINE 封了 bot 用的協定，帳密和 QR 登入都回 404/403，重登也連不上。讀社群的功能當天就關了，所以復盤 bot 不會自己恢復。</p><p>昨天的 <code>/report/2026-12-22</code> 是 404，<code>/sq-history</code> 回 not logged in。</p><p>這次改用 Mini 模擬器裡已登入的 LINE，唯讀往回捲，沒有發送任何訊息。工具在 <code>~/社群腳本總監/工具_復盤回刷/</code>。</p><p>11/18–12/21 仍是未評分。用新方法每天約 15 分鐘，34 天約 8.5 小時，會占用發文的模擬器，沒有自行開跑。</p></section>
+<div class="ft">查證：<a href="https://www.lilly.com/en-ca/medicines/medicine-faqs/mounjaro-kwikpen/leftover-solution">禮來：四劑後剩藥</a>・<a href="https://pi.lilly.com/ca/mounjaro-ca-ifu-kp.pdf">禮來：KwikPen 使用說明</a>・<a href="https://www.commonhealth.com.tw/article/95037">康健：鋅攝取量</a></div></div></body></html>
