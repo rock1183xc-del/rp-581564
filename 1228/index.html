@@ -1,0 +1,98 @@
+<!DOCTYPE html><html lang="zh-Hant"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>2026/12/28 社群復盤｜26 分</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700;900&family=IBM+Plex+Mono:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+*,*::before,*::after{box-sizing:border-box}
+:root{--bg:#F2F4F6;--card:#fff;--line:#DCE3EA;--soft:#F7F9FB;--tx:#10171F;--tx2:#4C5A69;--tx3:#7C8B9B;
+--ac:#12557E;--acbg:#E4EEF5;--ok:#0A6E4C;--okbg:#E2F2EA;--wn:#8F6206;--wnbg:#FAEFD8;--bad:#A92A21;--badbg:#FAE6E4;
+--sh:0 1px 2px rgba(16,23,31,.06),0 10px 28px -16px rgba(16,23,31,.25)}
+@media(prefers-color-scheme:dark){:root{--bg:#0C1116;--card:#141A21;--line:#28323C;--soft:#1A222A;--tx:#E9EEF3;--tx2:#A3B0BD;--tx3:#75838F;
+--ac:#66A9D6;--acbg:#162836;--ok:#4CC08D;--okbg:#10281F;--wn:#DDA843;--wnbg:#2A2315;--bad:#EC7A70;--badbg:#2C1A19;
+--sh:0 1px 2px rgba(0,0,0,.5),0 12px 32px -18px rgba(0,0,0,.8)}}
+body{margin:0;background:var(--bg);color:var(--tx);font-family:"Noto Sans TC","PingFang TC",system-ui,sans-serif;font-size:16px;line-height:1.8;-webkit-text-size-adjust:100%}
+.wrap{max-width:900px;margin:0 auto;padding:26px 16px 90px;display:flex;flex-direction:column;gap:26px}
+.mono{font-family:"IBM Plex Mono",ui-monospace,Menlo,monospace;font-variant-numeric:tabular-nums}
+.card{background:var(--card);border:1px solid var(--line);border-radius:6px;padding:22px 20px;box-shadow:var(--sh)}
+h1{font-size:25px;font-weight:900;margin:0 0 6px;letter-spacing:-.01em;line-height:1.35}
+h2{font-size:12px;font-weight:700;letter-spacing:.16em;color:var(--tx3);margin:0 0 16px;display:flex;align-items:center;gap:10px;font-family:"IBM Plex Mono",monospace}
+h2::after{content:"";flex:1;height:1px;background:var(--line)}
+h3{font-size:17px;font-weight:700;margin:26px 0 10px;line-height:1.5}
+h3:first-of-type{margin-top:4px}
+p{margin:0 0 12px}
+.sub{color:var(--tx2);font-size:14.5px;margin:0}
+/* 抬頭 */
+.hero{position:relative;overflow:hidden}
+.hero::before{content:"";position:absolute;inset:0 auto 0 0;width:4px;background:var(--bad)}
+.heroTop{display:flex;justify-content:space-between;align-items:flex-start;gap:18px;flex-wrap:wrap}
+.score{text-align:right;flex:none}
+.score .n{font-size:58px;font-weight:900;line-height:.95;color:var(--bad);font-family:"IBM Plex Mono",monospace}
+.score .d{font-size:12px;color:var(--tx3);letter-spacing:.1em}
+.cap{margin-top:14px;background:var(--badbg);border:1px solid var(--bad);border-radius:4px;padding:10px 13px;font-size:14px;color:var(--tx);font-weight:500}
+/* 警示 */
+.alarm{border:2px solid var(--bad);background:var(--badbg)}
+.alarm h2{color:var(--bad)}.alarm h2::after{background:var(--bad);opacity:.35}
+/* 三題 */
+.q{display:grid;grid-template-columns:62px 1fr;gap:14px;padding:15px 0;border-top:1px solid var(--line)}
+.q:first-of-type{border-top:0;padding-top:2px}
+.qk{font-family:"IBM Plex Mono",monospace;font-weight:700;font-size:17px;color:var(--tx3)}
+.qk .b{display:block;margin-top:5px;font-size:10.5px;font-weight:700;letter-spacing:.08em;padding:2.5px 0;text-align:center;border-radius:3px;background:var(--badbg);color:var(--bad);border:1px solid var(--bad)}
+.qk .b.p{background:var(--okbg);color:var(--ok);border-color:var(--ok)}
+.qt{font-weight:700;margin-bottom:5px}
+.qe{font-size:14.5px;color:var(--tx2)}
+/* 數字 */
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(148px,1fr));gap:11px}
+.tile{background:var(--soft);border:1px solid var(--line);border-radius:5px;padding:13px 14px}
+.tile .l{font-size:11.5px;color:var(--tx3);letter-spacing:.05em;margin-bottom:5px}
+.tile .v{font-size:26px;font-weight:900;font-family:"IBM Plex Mono",monospace;line-height:1.1}
+.tile .s{font-size:12px;color:var(--tx3);margin-top:3px}
+.tile.bad .v{color:var(--bad)}.tile.ok .v{color:var(--ok)}
+table{width:100%;border-collapse:collapse;font-size:14.5px;margin:10px 0 4px}
+th,td{text-align:left;padding:9px 10px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-size:12px;letter-spacing:.06em;color:var(--tx3);font-weight:700;background:var(--soft)}
+td.n,th.n{text-align:right;font-family:"IBM Plex Mono",monospace;font-variant-numeric:tabular-nums}
+.bad-t{color:var(--bad);font-weight:700}.ok-t{color:var(--ok);font-weight:700}
+/* 引句 */
+blockquote{margin:9px 0;padding:10px 14px;background:var(--soft);border-left:3px solid var(--ac);border-radius:0 4px 4px 0;font-size:14.5px;color:var(--tx);white-space:pre-line}
+blockquote.b{border-left-color:var(--bad)}
+blockquote.g{border-left-color:var(--ok)}
+cite{display:block;font-style:normal;font-size:12px;color:var(--tx3);margin-top:6px;font-family:"IBM Plex Mono",monospace}
+/* 紅線 */
+.rl{border:1px solid var(--line);border-radius:5px;margin-bottom:13px;overflow:hidden}
+.rlh{display:flex;align-items:center;gap:10px;padding:10px 13px;background:var(--soft);border-bottom:1px solid var(--line);flex-wrap:wrap}
+.code{font-family:"IBM Plex Mono",monospace;font-weight:700;font-size:13px;padding:2px 8px;border-radius:3px;background:var(--badbg);color:var(--bad);border:1px solid var(--bad)}
+.code.w{background:var(--wnbg);color:var(--wn);border-color:var(--wn)}
+.code.g{background:var(--okbg);color:var(--ok);border-color:var(--ok)}
+.rlt{font-weight:700;font-size:15px}
+.rlc{padding:13px}
+.src{font-family:"IBM Plex Mono",monospace;font-size:11.5px;color:var(--tx3)}
+/* 值班條 */
+.hr{display:grid;grid-template-columns:38px 1fr 76px;gap:9px;align-items:center;font-size:13px;padding:2.5px 0}
+.hr .h{font-family:"IBM Plex Mono",monospace;color:var(--tx3);font-size:12px}
+.bar{display:flex;height:15px;border-radius:2px;overflow:hidden;background:var(--soft)}
+.bar i{display:block;height:100%}
+.bi{background:var(--ac)}.bo{background:var(--bad)}
+.hr .c{font-family:"IBM Plex Mono",monospace;font-size:11.5px;color:var(--tx3);text-align:right}
+.hr.dead{background:var(--badbg);border-radius:3px;padding:2.5px 5px;margin:0 -5px}
+.lg{display:flex;gap:16px;font-size:12px;color:var(--tx3);margin-bottom:9px}
+.lg s{text-decoration:none;display:inline-flex;align-items:center;gap:5px}
+.sw{width:11px;height:11px;border-radius:2px;display:inline-block}
+ul{margin:8px 0;padding-left:20px}li{margin-bottom:6px}
+.note{background:var(--acbg);border:1px solid var(--ac);border-radius:4px;padding:12px 14px;font-size:14.5px;margin:12px 0}
+.note.b{background:var(--badbg);border-color:var(--bad)}
+.note.g{background:var(--okbg);border-color:var(--ok)}
+.note.w{background:var(--wnbg);border-color:var(--wn)}
+.ft{text-align:center;font-size:12px;color:var(--tx3);padding-top:6px;line-height:2}
+code{font-family:"IBM Plex Mono",monospace;font-size:13px;background:var(--soft);padding:1.5px 5px;border-radius:3px;border:1px solid var(--line)}
+pre{background:var(--soft);border:1px solid var(--line);border-radius:4px;padding:12px;overflow-x:auto;font-family:"IBM Plex Mono",monospace;font-size:12.5px;line-height:1.7;margin:10px 0}
+@media(max-width:560px){.score .n{font-size:44px}h1{font-size:21px}.q{grid-template-columns:54px 1fr}}
+</style></head><body><div class="wrap">
+<section class="card hero"><div class="heroTop"><div><h1>2026/12/28（一）社群復盤</h1><p class="sub">五館 1202 則，00:00–23:55。最重的一件：三位真路人問瘦瘦針傷眼睛的新聞，我方拿疫苗來比、說是被放大，還有人回「怕的話就是必瘦組」。今天要先更正這件事。</p></div><div class="score"><div class="n mono">26</div><div class="d">/ 100</div></div></div><div class="cap"><b>怎麼算的：</b>Q2 只到選擇，最高 70。扣：①失明新聞拿疫苗比、說被放大，又把必瘦組當成怕副作用的答案 −14 ②教人用空針抽藥、群裡轉賣猛健樂，我方都沒有出面 −12 ③停止掉髮、長細毛、瘦身變快，早上點名過，晚上五館還是播 −10 ④真路人 27 題，30 分鐘內沒接 20 題 −8 ⑤前天列的回覆和掉髮關鍵字沒看到處理 −4。加：打大腿還是手臂那題有回來接，掉髮前半段也帶出真路人 +4。</div></section>
+<section class="card alarm"><h2>今天要做的</h2><table><tr><th>動作</th><th>對象</th><th>內容</th></tr><tr><td class="bad-t">馬上更正</td><td>失明新聞，就瘦了2館、快樂瘦3館</td><td>由版主出面講三件事：很少見但官方有提醒；一隻眼睛突然看不清楚，當天看眼科；要不要繼續打，問開藥的醫師。@ 達西、Ivy pi、Tony Chen。請芸婷、Gloria、稻草人不要再用疫苗比喻。</td></tr><tr><td class="bad-t">馬上更正</td><td>潛力股（猛健樂）</td><td>5mg 的筆打 2.5 打了 8 次，還想用 3ml 空針抽剩下的藥。請跟對方說：先不要抽也不要打，ml 跟 mg 不一樣，剩下的問開藥的院所。R1799-Amy 教抽藥那幾則請一起處理。</td></tr><tr><td class="bad-t">馬上處理</td><td>提拉米蘇02（猛健樂）</td><td>10:33 在群裡轉賣猛健樂，還 @All。群規寫明禁止私售處方藥。請刪訊息，照群規處理。</td></tr><tr><td class="bad-t">馬上處理</td><td>就瘦了4館假小編</td><td>昨天早上就列了。今天早上往回翻，12/28 05:45 那兩則換群連結還看得到。請刪訊息、踢帳號、公告沒有換群。</td></tr><tr><td class="bad-t">今天先回</td><td>瘦瘦人、Anaaaa（就瘦了2館）</td><td>半夜問「這裡是在交流還是在賣產品」「打針本來就會瘦，幹嘛還要買」。照第三節的回答方向誠實回，不要貼連結就走。</td></tr><tr><td class="bad-t">今天先回</td><td>Lucccccy（快樂瘦3館）</td><td>經期不正常出血還在打。Gloria 有請對方先看醫生，方向對。今天追一句：看婦科了沒、有沒有跟開藥的醫師說。</td></tr><tr><td class="bad-t">今天先回</td><td>Tony Chen（快樂瘦3館）</td><td>先更正失明那段，再問生完多久、有沒有在餵奶、有沒有慢性病，請對方帶著這些去問醫師。</td></tr><tr><td class="bad-t">今天補回</td><td>小姐妹（就瘦了2館）</td><td>打完隔天很睏，想延到週四、週五打。原廠寫可以換日子，兩針至少隔 3 天；很睏這件事要跟醫師說。昨天還問了保健品吃哪瓶，一起回。</td></tr><tr><td class="bad-t">今天補回</td><td>hui、要瘦成一道閃電（快樂瘦3館）</td><td>打完睡不好，兩個人在互相問。請對方記下打第幾針、睡幾個小時，跟開藥的醫師說。</td></tr><tr><td class="bad-t">今天補回</td><td>Q1、Smile、小亮亮、J99999</td><td>都在問劑量或抽殘劑。統一回：劑量問開藥的醫師，殘劑不抽。我方不要再回格數（21:31 Gloria「15格」五館都播）。</td></tr><tr><td class="bad-t">今天補回</td><td>還不想睡（就瘦了2館）</td><td>說一個月瘦 12 公斤，芸婷回「棒喔～繼續保持」。請改問：每天吃得下多少、有沒有頭暈掉髮，並請對方回診時跟醫師說。</td></tr><tr><td class="bad-t">今天更正</td><td>里長夫人 21:33 有效期限，五館</td><td>說有要加劑量「就還可以」。美國標示寫開封後 30 天，或打滿 4 次就要丟。補一句：開封後能放多久，照盒子上寫的，問開藥的院所。</td></tr><tr><td class="bad-t">今天的稿</td><td>12/29 停滯，宜臻、鳳姐共 5 句</td><td>見第三節。「一兩週突破」「兩週就突破」「事半功倍」要改，「減少你的罪惡」拿掉，退劑量那句補上醫師。</td></tr><tr><td class="bad-t">還沒看到補上</td><td>瑄、筑筑、哈哈、摩登狗、小庭等人</td><td>昨天早上列的人，昨天讀到的訊息裡沒看到我方回。瑄那句只有 Ying（真路人）回「我也是」。掉髮關鍵字也還沒換。</td></tr></table></section>
+<section class="card"><h2>硬數字</h2><div class="grid"><div class="tile"><div class="l">五館總則數</div><div class="v">1202</div><div class="s">2館 327／猛 258／4館 256／快3 213／快2 148；前天 314（週日）</div></div><div class="tile"><div class="l">我方 : 真路人</div><div class="v">1046 : 156</div><div class="s">我方 87.0%；文字 796 則有 661 則跨館同句</div></div><div class="tile"><div class="l">真路人開口</div><div class="v">61 人</div><div class="s">2館 27／快3 15／4館 10／猛 9／快2 0；前天 27 人</div></div><div class="tile"><div class="l">30 分內我方接</div><div class="v">7 / 27</div><div class="s">前天 0 / 13</div></div><div class="tile"><div class="l">提問 資訊 : 價格購買</div><div class="v">23 : 4</div><div class="s">真路人，人工分類；資訊裡有 2 題直接問必瘦組（喵兒、_Yijie_）</div></div><div class="tile"><div class="l">圖 真路人 : 我方</div><div class="v">7 : 161</div><div class="s">我方含五館重複和圖卡；真路人的圖來自 5 個人</div></div></div></section>
+<section class="card"><h2>三題</h2><h3>Q1 知道必瘦組是什麼嗎：PASS（偏弱）</h3><p>知道不用買一堆瓶罐、會看每個人狀況搭配。圖卡有寫針管胃口、必瘦組補蛋白質、鐵、鋅、生物素、B 群，這張講得清楚。但鳳姐的文字沒說補了什麼，沒點開圖的人不會知道。</p><blockquote class="b">那必瘦組就是讓大家用最簡單的方式把這些營養補齊<cite>20:59 鳳姐（我方・五館）</cite></blockquote><h3>Q2 覺得是必須嗎：只到「是選擇」</h3><p>稿子講的是比較省、比較方便。看完一整天，半夜真路人的結論是打針就會瘦，不用再買。</p><blockquote class="b">打猛健樂基本上本來就會瘦啊，幹嘛還要買這些<cite>12/29 00:06 瘦瘦人（真路人）· 就瘦了2館</cite></blockquote><h3>Q3 記得住哪個畫面：PASS</h3><p>Gloria 黃上衣、牛仔褲的前後對比照，看過截圖，是室內實拍，記得住。但昨天讀到的訊息裡，只有我方的小沁回應這張照片，沒有真路人追問。</p><blockquote class="b">你那個肚子= =<cite>21:06 小沁（我方・五館），回 Gloria 的對比照</cite></blockquote></section>
+<section class="card"><h2>一、昨天真正有人接話的是哪一段</h2><p><b>就瘦了2館 15:28–16:04：7 位真路人聊了 16 則。</b> 起點又是我方丟的一句短問題，跟前天同一種開法。</p><blockquote class="b">各位覺得打大腿還是打手臂哪個比較好呀<cite>15:26 品媛媽（我方，同一分鐘四館都問）</cite></blockquote><blockquote class="g">比較有肉我覺得比較沒什麼痛感<cite>15:29 小樹（真路人）· 就瘦了2館</cite></blockquote><blockquote class="g">打猛後會很容易打嗝嗎🥹<cite>15:38 Lrrty（真路人）· 就瘦了2館</cite></blockquote><blockquote class="g">我會哈哈 可能我會喝汽水<cite>15:41 Yuuuu（真路人）· 就瘦了2館</cite></blockquote><p><b>為什麼是這段：</b>二選一，一句話就能答，不用先承認自己沒做好。這次品媛媽有回來追問「原因？」，芸婷也回了打嗝怎麼緩解，所以話題從打哪裡一路聊到打嗝、氣泡水。前天丟完題沒人回來接，昨天有接，差別就在這裡。</p><p><b>第二段：掉髮大腳本的前半段。</b> 20:21–20:41，猛健樂、快樂瘦3館、就瘦了4館有 4 位真路人自己跳進來報答案，海王回「長知識了」。</p><blockquote class="g">試試看 鋅+好市多賣的生物素<cite>20:21 麻糬媽（真路人）· 猛健樂，直接回小沁</cite></blockquote><blockquote class="g">還沒有打猛之前掉髮就有了／本來都ㄧ顆鋅後來直接吞2顆<cite>20:37 珠珠（真路人）· 快樂瘦3館</cite></blockquote><p><b>20:51 開始講必瘦組之後，一直到腳本收尾，五館沒有真路人接產品的話。</b> 大家手上已經有答案（鋅、生物素），稿子沒有回答「我自己買鋅就好，為什麼還要這個」。</p><p><b>第三段：快樂瘦3館 19:08–19:43，Tony Chen 一個人說了 20 幾句。</b> 生完二寶、肚子大、怕副作用，條件很完整。芸婷有一句一句接，可惜沒有問到要不要幫忙看狀況。</p><blockquote class="g">有真的順利瘦了嗎<cite>19:26 Tony Chen（真路人）· 快樂瘦3館</cite></blockquote></section><section class="card"><h2>二、要回頭改的判準（🔒 只標不改）</h2><h3>🔴 最該改：R5（criteria_prompt.py 第 52 行）加「用藥安全的新聞，不可以淡化，也不可以拿產品當答案」</h3><p>現行 R5 只管素人不建議劑量、不下醫療結論，沒有寫到「群友拿安全新聞來問，我方說不用怕」。昨天三位真路人問，三個我方帳號都答錯方向：</p><blockquote class="g">想請教關於新聞所說 瘦瘦針相關產品會有導致失明風險部分<cite>08:28 達西（真路人）· 就瘦了2館</cite></blockquote><blockquote class="b">其實那個就像當初cov有人接種走掉一樣<cite>09:53 芸婷（我方）· 就瘦了2館</cite></blockquote><blockquote class="b">只是因為一些利益被刻意放大的個案<cite>09:54 芸婷（我方）· 就瘦了2館</cite></blockquote><blockquote class="b">就是把很低機率的事情放大而已<cite>19:31 Gloria（我方）· 就瘦了2館，回第三週的 Ivy pi</cite></blockquote><blockquote class="b">也是，聽大家之後，打下去就對了<cite>19:33 Ivy pi（真路人）· 就瘦了2館。對方真的聽進去了</cite></blockquote><p>快樂瘦3館更嚴重。Tony Chen 問的是傷視神經、口臭、想吐：</p><blockquote class="b">這都是常見的副作用<cite>19:11 稻草人（我方）· 快樂瘦3館</cite></blockquote><blockquote class="b">真的怕的話就是這群版主推薦的必瘦組<cite>19:13 稻草人（我方）· 快樂瘦3館</cite></blockquote><p><b>查到的事實：</b>美國猛健樂標示 2026 年 12 月已加上這一條（5.9，NAION，單眼視力突然下降，可能永久）。標示寫罕見：臨床試驗每 10 萬人年 6.4 件，對照組 3.8 件，因果還沒有確定。台灣食藥署 12 月也開始重新評估，預計明年 3 月完成。所以「罕見」是對的，「被利益放大」「常見的副作用」都不對。</p><p><b>建議加這一句：</b>「群友問用藥安全新聞時，我方用疫苗類比、說被放大、或把產品講成害怕副作用的替代方案＝fail，封頂 30。合格的回答要有三件：很少見但是真的有、出現什麼狀況要馬上看眼科、要不要繼續打問開藥的醫師。」</p><p><b>改寫示範：</b>「這個新聞我也有看到。很少見，但官方真的有提醒。如果有一隻眼睛突然看不清楚、或有一塊看不到，當天就去看眼科，跟醫師說你在打這個。眼睛或血管本來就有狀況的，先問開藥的醫師再決定。」</p><h3>第二：R1（第 41 行）加「掉髮停了、頭髮長回來＋幾個月＝fail，前一天點名過又播出＝加重」</h3><p>昨天早上的復盤點名 Gloria 這段不要用，晚上五館還是播了，而且多了一句瘦身變快：</p><blockquote class="b">大概搭配使用一個多月就停止掉髮了／兩個月開始長細毛，同時瘦身速度也變快<cite>21:02 Gloria（我方・五館）</cite></blockquote><blockquote class="b">除了瘦了10幾公斤／掉髮也停了<cite>21:19 Celine（我方・五館）</cite></blockquote><p>鳳姐 20:58 貼的里民截圖也有同樣的話（「讓我的頭髮長回來了」），圖卡跟截圖要一起換。</p><p>中午的養館又用了「＃必瘦組讓我瘦身不掉髮」換 500 元折扣，這個關鍵字也連提三天了。</p><h3>第三：R3（第 47 行）加「真路人來問，30 分鐘內沒人接＝fail」，連續第二天提</h3><p>昨天真路人問了 27 題，我方 30 分鐘內接了 7 題。比前天的 0 題好，但漏掉的裡面有會出事的：</p><blockquote class="b">3ml是2.5的劑量嗎<cite>08:37 潛力股（真路人）· 猛健樂</cite></blockquote><blockquote class="b">差不多<cite>08:37 R1799-Amy（真路人）· 猛健樂，我方沒有人出來更正</cite></blockquote><p>ml 是體積，mg 是藥量，兩個不能互換。原廠使用說明寫：不要把藥從筆抽到針筒，剩下的藥不要打。這種對話應該要有人馬上出來擋。</p></section><section class="card"><h2>三、今天的稿有沒有踩到同樣的坑</h2><p><b>今天 12/29（二）大腳本：停滯 <code>196Xr-Vm</code>。</b> 今天早上 07:01 讀的，內容已經一路寫到私訊收尾（總表還寫三到五頁待排）。</p><p><b>結論：有踩到。宜臻那段跟昨晚 Gloria 是同一個坑：幾週＋產品＝結果。</b></p><blockquote class="b">後來我是看到群裡有人用必瘦組一兩週就突破停滯期了<cite>宜臻：🔴 改成「後來看到群裡有人跟里長夫人聊完，才發現自己不是吃太多，是吃太少」</cite></blockquote><blockquote class="b">然後加上搭配必瘦組的幫忙，真的兩週就突破了<cite>宜臻：🔴 拿掉「兩週就突破」，改講她每天做了什麼不一樣的事</cite></blockquote><blockquote class="b">都是在我們有把基礎做好的情況下可以讓我們事半功倍<cite>鳳姐：🔴 R1 加速器說法，整句刪掉</cite></blockquote><blockquote class="b">後來知道不能一直吃更少就退又下來了<cite>宜臻：🟡 劑量升降要補「跟醫師討論後」，不然群友A 會聽成自己可以決定</cite></blockquote><blockquote class="b">但至少你饞的時候可以減少你的罪惡<cite>宜臻：🟡 R3 降級說法，聽起來像吃了產品就能放心吃澱粉。改成「饞的時候先吃飯跟菜，還想吃再說」</cite></blockquote><p><b>還有兩處播之前要確認：</b>夜酵素跟木村拓哉的代言關係，先確認現在還有效再講；「不由」要改「不油」，「里長人」要改「里長夫人」。</p><p><b>✅ 可以留：</b></p><blockquote class="g">好像懂了...就是六天花出去的錢沒有補回來<cite>群友A：把熱量講成錢，聽得懂也記得住</cite></blockquote><blockquote class="g">因為里長夫人是先了解我能怎麼配合才幫我搭配的<cite>宜臻：講的是服務，不是功效</cite></blockquote><p><b>今晚一定要補進去的一題：</b>半夜就瘦了2館有人問得很直接，這就是 Q2 一直過不了的原因。建議在宜臻提到必瘦組之後，讓群友B 問出這一句：</p><blockquote class="g">所以我是想知道到底是吃這個會瘦還是因為打猛健樂才瘦<cite>12/29 00:49 瘦瘦人（真路人）· 就瘦了2館</cite></blockquote><p><b>回答方向：</b>「會瘦是針的關係，這個老實講。針讓你吃得少，少掉的菜跟營養不會自己補回來，我們顧的是這一塊。你每餐都吃得夠，不一定需要。」</p></section>
+<section class="card"><h2>這份的限制</h2><p>昨天的訊息讀到 00:00–23:55，另外看了今天早上到大約 07:10 的訊息。瘦瘦人那段是今天半夜的事，只拿來當 Q2 的旁證，沒有算進則數。</p><p>「沒人回」是指讀到的訊息裡沒有，不代表私訊裡沒處理。「30 分內接」只算我方帳號，真路人互相回答不算；同一人連問同一件事算一題。</p><p>自己人用行為判定。胖護理師、大山、阿阿阿阿阿、Lucccccy 工具原本標成我方，逐句查過後改回真路人。胖護理師說「嚴禁喝氣泡水」，身分沒有核對，標示裡也查不到這條。</p><p>彩雲、悅曈在就瘦了4館 22:03 的便秘對話，最後跟我方帳號一起刷同一個關鍵字，算我方。</p><p>NAION、開封 30 天、不可抽到針筒、換日子打，都看過美國原廠標示原文；食藥署重新評估看的是中時 12/26 報導。台版說明書沒有另外查。</p></section>
+<section class="card"><h2>復盤 bot 的狀況</h2><p><code>/report/2026-12-28</code> 仍是 404。LINE 11/18 封了 bot 用的協定，不會自己恢復，重登也沒用。</p><p>這份一樣用 Mini 模擬器裡已登入的 LINE 唯讀往回捲，沒有發送任何訊息，也沒有動群組。</p><p>11/18–12/21 仍是未評分，等總監決定要不要補。</p></section>
+<div class="ft">查證：<a href="https://uspl.lilly.com/mounjaro/mounjaro.html">Lilly：美國標示與使用說明（2026/12，5.9 NAION、開封 30 天、不可抽到針筒）</a>・<a href="https://www.chinatimes.com/realtimenews/20261226002492-260405">中時 12/26：食藥署啟動瘦瘦針安全性再評估</a>・<a href="https://health.setn.com/news/1812102">三立：群友貼的右眼失明報導</a></div></div></body></html>
